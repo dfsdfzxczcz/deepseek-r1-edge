@@ -215,5 +215,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-
-export { getJournalMetrics, getArticleMetrics, batchGetImpactFactors };
