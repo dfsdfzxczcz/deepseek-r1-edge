@@ -99,7 +99,7 @@ function parseArticlesFromXML(xml: string): PubMedArticle[] {
   const articles: PubMedArticle[] = [];
 
   // Simple regex-based extraction (replace with proper XML parser in production)
-  const articleMatches = xml.matchAll(/<PubmedArticle>([\s\S]*?)<\/PubmedArticle>/g);
+  const articleMatches = Array.from(xml.matchAll(/<PubmedArticle>([\s\S]*?)<\/PubmedArticle>/g));
 
   for (const match of articleMatches) {
     const articleXml = match[1];
@@ -109,7 +109,7 @@ function parseArticlesFromXML(xml: string): PubMedArticle[] {
     const pmid = pmidMatch ? pmidMatch[1] : '';
 
     // Extract title
-    const titleMatch = articleXml.match(/<ArticleTitle>(.*?)<\/ArticleTitle>/s);
+    const titleMatch = articleXml.match(/<ArticleTitle>([\s\S]*?)<\/ArticleTitle>/);
     const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '') : '';
 
     // Extract journal

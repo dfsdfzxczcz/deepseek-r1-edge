@@ -84,13 +84,13 @@ async function enrichWithImpactFactors(articles: Article[]): Promise<Article[]> 
 
     // Create a map of journal -> impact factor
     const ifMap = new Map(
-      impactFactors.map((if: any) => [if.journal, if.impactFactor])
+      impactFactors.map((item: any) => [item.journal, item.impactFactor])
     );
 
     // Enrich articles
     return articles.map(article => ({
       ...article,
-      impactFactor: ifMap.get(article.journal),
+      impactFactor: ifMap.get(article.journal) as number | undefined,
       fetchedAt: new Date().toISOString()
     }));
 
